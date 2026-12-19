@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KNR Sportverse | Live Sports</title>
+<link rel="icon" href="https://res.cloudinary.com/ee5wpi77/image/upload/v1785693696/knrsportverse_qod9vd.webp" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="https://res.cloudinary.com/ee5wpi77/image/upload/v1785693696/knrsportverse_qod9vd.webp" type="image/png">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/ee5wpi77/image/upload/v1785693696/knrsportverse_qod9vd.webp">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  /* ==================== TOKENS (match main page) ==================== */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :root {
+    --overlay: rgba(255, 255, 255, 0.94);
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --ink: #111827;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --accent: #1e88e5;
+    --accent-strong: #1565c0;
+    --accent-soft: rgba(30, 136, 229, 0.12);
+    --accent-ink: #ffffff;
+    --live: #e53935;
+    --glass: rgba(255, 255, 255, 0.6);
+    --glass-edge: rgba(255, 255, 255, 0.85);
+    --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px rgba(15, 23, 42, 0.06);
+    --shade: rgba(15, 23, 42, 0.05);
+    --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --text: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  body.dark-mode {
+    --overlay: rgba(18, 26, 43, 0.94);
+    --bg: #0a0e1a;
+    --surface: #121a2b;
+    --ink: #e8edf5;
+    --muted: #8a94a6;
+    --line: #1e2a3f;
+    --accent: #42a5f5;
+    --accent-strong: #90caf9;
+    --accent-soft: rgba(66, 165, 245, 0.16);
+    --accent-ink: #04101f;
+    --live: #ff5252;
+    --glass: rgba(18, 26, 43, 0.55);
+    --glass-edge: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.28);
+    --shade: rgba(232, 237, 245, 0.06);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--text);
+    font-size: 16px;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* ==================== GLASS HEADER ==================== */
+  .header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid var(--glass-edge);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    padding: 0.9rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .header-center {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 1200px;
+    height: 44px;
+  }
+
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-shrink: 0;
+    height: 44px;
+  }
+
+  .logo-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .logo-link:hover {
+    opacity: 0.8;
+  }
+
+  .logo-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .brand-title {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 800;
+    font-stretch: 88%;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    margin: 0;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    height: 44px;
+  }
+
+  .header-spacer {
+    flex: 1;
+  }
+
+  .theme-toggle-header {
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: color 0.2s ease, transform 0.15s ease;
+  }
+
+  .theme-toggle-header:hover {
+    color: var(--accent);
+  }
+
+  .theme-toggle-header:active {
+    transform: scale(0.95);
+  }
+
+  /* ==================== LAYOUT ==================== */
+  .main-content {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .back-btn-wrapper {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .back-btn {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    font-family: var(--text);
+    font-weight: 600;
+    font-size: 0.87rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .back-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ==================== CARDS ==================== */
+  .card,
+  .stream-container {
+    background: var(--surface);
+    border-radius: 18px;
+    box-shadow: var(--card-shadow);
+    padding: 1.25rem 1.4rem;
+  }
+
+  .card h3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0 0 0.6rem 0;
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-stretch: 94%;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .card h3 > span:not(.live-tag) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .card h3 > .fa-trophy,
+  .card h3 > .fa-circle-exclamation {
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
+  .card p.event-desc-p {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .card p.event-desc-p i {
+    color: var(--accent);
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+  }
+
+  .chat-info-text,
+  .info-text {
+    margin: 0.85rem 0 0;
+    font-size: 0.86rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    line-height: 1.5;
+    padding: 0.7rem 0.85rem;
+    border-radius: 12px;
+  }
+
+  .chat-info-text {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+  }
+
+  .info-text {
+    color: var(--muted);
+    background: var(--bg);
+  }
+
+  .chat-info-text i,
+  .info-text i {
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  .chat-info-text i {
+    color: var(--accent);
+  }
+
+  .info-text i {
+    color: var(--muted);
+  }
+
+  .live-tag {
+    background: var(--live);
+    color: #ffffff;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    font-family: var(--text);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  .live-tag i {
+    font-size: 0.4rem;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  /* ==================== PLAYER ==================== */
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 18px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--line);
+    overflow: visible;
+  }
+
+  #player {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 18px;
+    display: block;
+  }
+
+  .video-logo {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .video-logo img {
+    height: 28px;
+    border-radius: 6px;
+    opacity: 0.85;
+    display: block;
+  }
+
+  /* Glass pill sitting on the top edge of the player */
+  .stream-dropdown-btn {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 38px;
+    padding: 0 0.9rem;
+    background: var(--overlay);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    color: var(--ink);
+    border: 1px solid var(--glass-edge);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    cursor: pointer;
+    font-family: var(--text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition: color 0.2s ease, transform 0.15s ease;
+  }
+
+  .stream-dropdown-btn i {
+    color: var(--accent);
+  }
+
+  .stream-dropdown-btn:hover {
+    color: var(--accent);
+  }
+
+  .stream-dropdown-btn:active {
+    transform: scale(0.97);
+  }
+
+  .stream-dropdown-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .stream-dropdown-menu {
+    position: absolute;
+    top: 60px;
+    left: 14px;
+    z-index: 21;
+    min-width: 220px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 0.4rem;
+    background: var(--overlay);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid var(--glass-edge);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+    display: none;
+  }
+
+  .stream-dropdown-menu.active {
+    display: block;
+  }
+
+  .stream-dropdown-item {
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .stream-dropdown-item i {
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  .stream-dropdown-item:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .stream-dropdown-item.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .stream-dropdown-item.active i {
+    color: var(--accent-ink);
+  }
+
+  .stream-dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .stream-dropdown-menu::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 3px;
+  }
+
+  .loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    z-index: 99;
+  }
+
+  .loader-circle {
+    width: 56px;
+    height: 56px;
+    border: 3px solid var(--accent-soft);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ==================== SERVER LIST ==================== */
+  .stream-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+    font-family: var(--display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .stream-header i {
+    color: var(--accent);
+  }
+
+  .stream-loading-container,
+  .stream-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  .stream-btn-skeleton {
+    width: 100%;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, var(--shade) 25%, var(--bg) 50%, var(--shade) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .stream-btn {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .stream-btn i {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .stream-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .stream-btn:active {
+    transform: scale(0.98);
+  }
+
+  .stream-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .stream-btn.active i {
+    color: var(--accent-ink);
+  }
+
+  .stream-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ==================== LIVE CHAT ==================== */
+  .chat-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .chat-toggle-btn {
+    align-self: center;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: none;
+    padding: 0.8rem 1.4rem;
+    border-radius: 14px;
+    font-family: var(--text);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 8px 20px rgba(30, 136, 229, 0.28);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .chat-toggle-btn:hover {
+    background: var(--accent-strong);
+    transform: translateY(-2px);
+  }
+
+  .chat-toggle-btn:active {
+    transform: scale(0.97);
+  }
+
+  #chatWindow {
+    display: none;
+    width: 100%;
+    height: 500px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--line);
+  }
+
+  #chatWindow iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* ==================== FOOTER ==================== */
+  .footer {
+    margin-top: auto;
+    padding: 1.5rem 1.5rem 2rem;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .footer-bottom {
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 768px) {
+    .header {
+      padding: 0.8rem 1.1rem;
+    }
+
+    .header-center {
+      height: 40px;
+    }
+
+    .logo-section,
+    .brand-title {
+      height: 40px;
+    }
+
+    .main-content {
+      padding: 1rem 1.1rem 0;
+    }
+
+    .card,
+    .stream-container {
+      padding: 1.05rem 1.1rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header {
+      padding: 0.7rem 0.9rem;
+    }
+
+    .header-center {
+      gap: 0.75rem;
+      height: 38px;
+    }
+
+    .logo-link {
+      width: 36px;
+      height: 36px;
+    }
+
+    .logo-section,
+    .brand-title {
+      height: 38px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+    }
+
+    .theme-toggle-header {
+      width: 40px;
+      height: 40px;
+    }
+
+    .main-content {
+      padding: 0.85rem 0.9rem 0;
+      gap: 0.85rem;
+    }
+
+    .video-wrapper,
+    #player {
+      border-radius: 14px;
+    }
+
+    .stream-dropdown-btn {
+      top: 10px;
+      left: 10px;
+      height: 32px;
+      padding: 0 0.7rem;
+      font-size: 0.7rem;
+      border-radius: 10px;
+    }
+
+    .stream-dropdown-menu {
+      top: 48px;
+      left: 10px;
+      min-width: 190px;
+      max-height: 200px;
+    }
+
+    .video-logo {
+      top: 10px;
+      right: 10px;
+    }
+
+    .video-logo img {
+      height: 22px;
+    }
+
+    .stream-loading-container,
+    .stream-section {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .stream-btn {
+      font-size: 0.78rem;
+      padding: 0.5rem 0.65rem;
+      min-height: 40px;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+    }
+
+    .chat-info-text,
+    .info-text {
+      font-size: 0.8rem;
+    }
+
+    #chatWindow {
+      height: 440px;
+      border-radius: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+  }
+
+  /* ==================== YOUTUBE-STYLE WATCH LAYOUT ==================== */
+  .main-content {
+    max-width: 1440px;
+    padding: 1.25rem 1.5rem 0;
+    gap: 0;
+  }
+
+  .watch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .watch-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .watch-side {
+    min-width: 0;
+    position: sticky;
+    top: 92px;
+  }
+
+  /* Back button sits in the page body, above the player */
+  .back-btn-wrapper {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto 1rem;
+  }
+
+  .back-btn-wrapper .back-btn {
+    font-size: 0.9rem;
+  }
+
+  /* Player: edge-to-edge rounded video, no card frame */
+  .video-wrapper {
+    border: none;
+    box-shadow: none;
+    border-radius: 14px;
+  }
+
+  #player {
+    border-radius: 14px;
+  }
+
+  /* Title block below the player */
+  #infoCard {
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  #infoCard h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.35rem;
+  }
+
+  #infoCard h3 > .fa-trophy {
+    display: none;
+  }
+
+  #infoCard .event-desc-p {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  #infoCard .event-desc-p i {
+    display: none;
+  }
+
+  /* Description box, YouTube-style */
+  #infoCard .info-text {
+    margin-top: 0.75rem;
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+    padding: 0.9rem 1rem;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  /* "Scroll down to chat" hint is not needed any more: chat is always visible */
+  #infoCard .chat-info-text {
+    display: none;
+  }
+
+  /* Remove the server list; the dropdown on the player is the only selector */
+  .stream-container {
+    display: none;
+  }
+
+  .chat-toggle-btn {
+    display: none;
+  }
+
+  .chat-container {
+    margin: 0;
+  }
+
+  #chatWindow {
+    display: block;
+    height: calc(100vh - 150px);
+    min-height: 520px;
+    border-radius: 14px;
+  }
+
+  /* ---- Phone: player, title, then chat right below ---- */
+  @media (max-width: 1024px) {
+    .watch {
+      grid-template-columns: 1fr;
+    }
+
+    .watch-side {
+      position: static;
+    }
+
+    #chatWindow {
+      height: 480px;
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .main-content {
+      padding: 0.75rem 0 0;
+    }
+
+    .watch {
+      gap: 1rem;
+    }
+
+    .watch-main,
+    .watch-side {
+      padding: 0 0.9rem;
+    }
+
+    .watch-main .video-wrapper {
+      border-radius: 0;
+    }
+
+    #player {
+      border-radius: 0;
+    }
+
+    #chatWindow {
+      height: 420px;
+      border-radius: 14px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-center">
+    <div class="logo-section">
+      <a href="/" class="logo-link" title="Back to Home">
+        <img src="https://res.cloudinary.com/ee5wpi77/image/upload/v1785693696/knrsportverse_qod9vd.webp" alt="KNR Sportverse Logo">
+      </a>
+      <h1 class="brand-title">KNR SPORTVERSE</h1>
+    </div>
+    <div class="header-spacer"></div>
+    <button class="theme-toggle-header" id="themeBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+      <i id="theme-icon" class="fas fa-sun"></i>
+    </button>
+  </div>
+</header>
+
+<div class="main-content">
+<div class="back-btn-wrapper">
+  <a href="/" class="back-btn" title="Back"><i class="fas fa-arrow-left"></i> Back</a>
+</div>
+<div class="watch">
+  <div class="watch-main">
+  <div class="video-wrapper" id="videoContainer">
+    <button class="stream-dropdown-btn" id="streamDropdownBtn" onclick="toggleStreamDropdown()">
+      <i class="fa-solid fa-tv"></i> <span id="dropdownBtnText">SELECT STREAM SERVER</span>
+    </button>
+    <div class="stream-dropdown-menu" id="streamDropdownMenu"></div>
+    <div class="video-logo">
+      <img src="https://res.cloudinary.com/ee5wpi77/image/upload/v1785693696/knrsportverse_qod9vd.webp" alt="Watermark">
+    </div>
+    <div id="player-loader" class="loader" style="display: none;">
+      <div class="loader-circle"></div>
+    </div>
+    <iframe id="player" src="" allow="autoplay; fullscreen; encrypted-media; picture-in-picture;" allowfullscreen referrerpolicy="no-referrer"></iframe>
+  </div>
+
+  <div class="card" id="infoCard">
+    <h3 id="eventTitleWrapper">
+      <i class="fa-solid fa-trophy" style="color: var(--primary-blue);"></i>
+      <div class="skeleton-title" style="flex: 1;"></div>
+    </h3>
+    <p class="event-desc-p">
+      <i class="fa-solid fa-align-left"></i>
+      <span class="skeleton-text"></span>
+    </p>
+    <p class="chat-info-text" id="initialChatInfo" style="display: none;">
+      <i class="fa-solid fa-comments"></i>
+      <span>Scroll down and click 'Join Live Chat' to chat with people or get help if needed.</span>
+    </p>
+    <p class="info-text" style="display: none;" id="infoText">
+      <i class="fa-solid fa-info-circle"></i>
+      <span>If the stream buffers or fails to load, <strong>Refresh</strong> the page or switch to a different server.</span>
+    </p>
+  </div>
+
+  <div class="stream-container">
+    <div class="stream-header">
+      <i class="fa-solid fa-tv"></i> Select Stream Server
+    </div>
+
+    <div class="stream-loading-container" id="streamLoadingContainer" style="display: grid;">
+      <div class="stream-btn-skeleton"></div>
+      <div class="stream-btn-skeleton"></div>
+      <div class="stream-btn-skeleton"></div>
+    </div>
+
+    <div class="stream-section" id="streamSection" style="display: none;"></div>
+  </div>
+
+  </div>
+  <aside class="watch-side">
+  <div class="chat-container">
+    <button class="chat-toggle-btn" id="chatToggleBtn" onclick="toggleChat()">
+      <i class="fa-solid fa-comments"></i> JOIN LIVE CHAT
+    </button>
+    <div id="chatWindow">
+      <iframe src="https://knrsportverse.blogspot.com/p/knr-live-chat.html" style="width:100%; height:100%; border:none;"></iframe>
+    </div>
+  </div>
+  </aside>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>KNR SPORTVERSE does not host or claim ownership of any original content. All materials are collected from third-party sources for informational purposes only.</p>
+  </div>
+</footer>
+
+<script>
+  const API_CONFIG = {
+    base: "https://damitv.st",
+    streams: "https://ondemand.st/papi/api/streams",
+    player: "https://knrsportverse.blogspot.com/p/knr-live-stream.html"
+  };
+
+  let currentMatch = null;
+  let allMatches = [];
+  let allStreams = [];
+  let currentStreamIndex = 0;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadTheme();
+    loadMatchFromURL();
+  });
+  function toggleTheme() {
+    const body = document.body;
+    const themeBtn = document.querySelector('.theme-toggle-header i');
+
+    body.classList.toggle('dark-mode');
+
+    if (body.classList.contains('dark-mode')) {
+      localStorage.setItem('theme', 'dark');
+      themeBtn.classList.remove('fa-sun');
+      themeBtn.classList.add('fa-moon');
+    } else {
+      localStorage.setItem('theme', 'light');
+      themeBtn.classList.remove('fa-moon');
+      themeBtn.classList.add('fa-sun');
+    }
+  }
+
+  function loadTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    const body = document.body;
+    const themeBtn = document.querySelector('.theme-toggle-header i');
+
+    if (savedTheme === 'light') {
+      body.classList.remove('dark-mode');
+      themeBtn.classList.remove('fa-moon');
+      themeBtn.classList.add('fa-sun');
+    } else {
+      body.classList.add('dark-mode');
+      themeBtn.classList.remove('fa-sun');
+      themeBtn.classList.add('fa-moon');
+    }
+  }
+
+  function getMatchNameFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    return decodeURIComponent(params.get('q') || '');
+  }
+
+  // Same encoding as knr-player: btoa(encodeURIComponent(url))
+  function encodeUrl(str) {
+    return btoa(encodeURIComponent(str));
+  }
+
+  // Turn short/relative links (/embed/..., //host/...) into full https links,
+  // otherwise the player opens them on blogspot and shows 404
+  function absUrl(u) {
+    try { return new URL(u, API_CONFIG.base + '/').href.replace(/^http:/, 'https:'); }
+    catch (e) { return ''; }
+  }
+
+  function playerLink(embedUrl) {
+    // encodeURIComponent around the base64 so + / = survive the query string
+    return `${API_CONFIG.player}?q=${encodeURIComponent(encodeUrl(embedUrl))}`;
+  }
+
+  async function safeFetch(url) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (e) {
+      console.warn(`Fetch failed for ${url}:`, e.message);
+      return null;
+    }
+  }
+
+  async function loadMatchFromURL() {
+    const matchId = getMatchNameFromURL();
+
+    if (!matchId) {
+      showError('No match specified');
+      return;
+    }
+
+    try {
+      const data = await safeFetch(API_CONFIG.streams);
+
+      allMatches = [];
+      if (data && Array.isArray(data.streams)) {
+        data.streams.forEach(cat => (cat.streams || []).forEach(st => allMatches.push({ ...st, title: st.name || '' })));
+      }
+
+      currentMatch = allMatches.find(m => String(m.id) === matchId)
+        || allMatches.find(m => m.title && m.title.toLowerCase().includes(matchId.toLowerCase()));
+
+      if (!currentMatch) {
+        showError(`Match "${matchId}" not found`);
+        return;
+      }
+
+      renderMatchInfo();
+      await loadStreams();
+    } catch (e) {
+      console.error('Error loading match:', e);
+      showError('Error loading match data');
+    }
+  }
+
+  function renderMatchInfo() {
+    if (!currentMatch) return;
+
+    const infoCard = document.getElementById('infoCard');
+    infoCard.innerHTML = `
+      <h3>
+        <i class="fa-solid fa-trophy" style="color: var(--primary-blue);"></i>
+        <span>${currentMatch.title}</span>
+        <span class="live-tag">
+          <i class="fa-solid fa-circle" style="font-size: 8px;"></i>
+          LIVE
+        </span>
+      </h3>
+      <p class="event-desc-p">
+        <i class="fa-solid fa-align-left"></i>
+        <span>KNR SPORTVERSE • LIVE SPORTS</span>
+      </p>
+      <p class="chat-info-text">
+        <i class="fa-solid fa-comments"></i>
+        <span>Scroll down and click 'Join Live Chat' to chat with people or get help if needed.</span>
+      </p>
+      <p class="info-text">
+        <i class="fa-solid fa-info-circle"></i>
+        <span>If the stream buffers or fails to load, <strong>Refresh</strong> the page or switch to a different server.</span>
+      </p>
+    `;
+  }
+
+  async function loadStreams() {
+    const streams = currentMatch ? await fetchStreamDetails(currentMatch) : [];
+
+    if (streams.length === 0) {
+      document.getElementById('streamSection').innerHTML = '<div style="color: #ef4444; text-align: center; padding: 1rem; font-size: 0.85rem;">No playable servers available</div>';
+      return;
+    }
+
+    allStreams = streams;
+    populateServerButtons(streams);
+    renderStreamDropdown();
+  }
+
+  async function fetchStreamDetails(matchObj) {
+    const list = [];
+    (matchObj.sources || []).forEach((src, idx) => {
+      const url = (src.embed || src.iframe || src.url || '').trim();
+      if (url) list.push({ name: src.name || `Server ${idx + 1}`, url, type: 'embed' });
+    });
+    const main = (matchObj.iframe || matchObj.embed || '').trim();
+    if (main) list.push({ name: `Server ${list.length + 1}`, url: main, type: 'embed' });
+    if (matchObj.id) list.push({ name: `Server ${list.length + 1}`, url: `${API_CONFIG.base}/embed/?id=${encodeURIComponent(matchObj.id)}`, type: 'embed' });
+
+    const seenUrls = new Set();
+    return list.map(s => ({ ...s, url: absUrl(s.url) }))
+               .filter(s => s.url && !seenUrls.has(s.url) && seenUrls.add(s.url))
+               .map(s => ({ ...s, url: playerLink(s.url) }));
+  }
+
+  function populateServerButtons(streams) {
+    const streamSection = document.getElementById('streamSection');
+    const loadingContainer = document.getElementById('streamLoadingContainer');
+
+    streamSection.innerHTML = '';
+    loadingContainer.style.display = 'none';
+    streamSection.style.display = 'grid';
+
+    streams.forEach((stream, index) => {
+      const btn = document.createElement('button');
+      btn.className = 'stream-btn';
+      if (index === 0) btn.classList.add('active');
+
+      btn.innerHTML = `<i class="fa-solid fa-server"></i> ${stream.name || `Server ${index + 1}`}`;
+
+      btn.onclick = (e) => {
+        e.preventDefault();
+        currentStreamIndex = index;
+        updateAllStreamSelections();
+        loadAndPlayStream(stream.url);
+      };
+
+      streamSection.appendChild(btn);
+    });
+
+    if (streams[0]) loadAndPlayStream(streams[0].url);
+  }
+
+  function renderStreamDropdown() {
+    const dropdownMenu = document.getElementById('streamDropdownMenu');
+    dropdownMenu.innerHTML = '';
+
+    if (allStreams.length === 0) return;
+
+    allStreams.forEach((stream, index) => {
+      const item = document.createElement('div');
+      item.className = 'stream-dropdown-item' + (index === currentStreamIndex ? ' active' : '');
+      item.innerHTML = `<i class="fa-solid fa-server"></i> ${stream.name}`;
+      item.onclick = () => {
+        currentStreamIndex = index;
+        loadAndPlayStream(stream.url);
+        updateAllStreamSelections();
+        closeStreamDropdown();
+      };
+      dropdownMenu.appendChild(item);
+    });
+  }
+
+  function updateAllStreamSelections() {
+    const btns = document.querySelectorAll('.stream-btn');
+    btns.forEach((btn, index) => {
+      if (index === currentStreamIndex) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    const items = document.querySelectorAll('.stream-dropdown-item');
+    items.forEach((item, index) => {
+      if (index === currentStreamIndex) {
+        item.classList.add('active');
+      } else {
+        item.classList.remove('active');
+      }
+    });
+  }
+
+  function loadAndPlayStream(url) {
+    const player = document.getElementById('player');
+    const loader = document.getElementById('player-loader');
+
+    loader.style.display = 'flex';
+
+    player.src = url;
+
+    player.onload = () => {
+      loader.style.display = 'none';
+    };
+
+    const loadTimeout = setTimeout(() => {
+      loader.style.display = 'none';
+    }, 5000);
+
+    player.addEventListener('load', () => {
+      clearTimeout(loadTimeout);
+      loader.style.display = 'none';
+    }, { once: true });
+  }
+
+  function showError(message) {
+    console.error(message);
+    document.getElementById('infoCard').innerHTML = `
+      <h3>
+        <i class="fa-solid fa-circle-exclamation" style="color: #ef4444;"></i>
+        <span>Error</span>
+      </h3>
+      <p class="event-desc-p">
+        <i class="fa-solid fa-align-left"></i>
+        <span>${message}</span>
+      </p>
+    `;
+  }
+
+  function toggleChat() {
+    const chatWin = document.getElementById('chatWindow');
+    const chatBtn = document.getElementById('chatToggleBtn');
+
+    if (chatWin.style.display === 'none' || chatWin.style.display === '') {
+      chatWin.style.display = 'block';
+      chatBtn.innerHTML = '<i class="fa-solid fa-xmark"></i> CLOSE LIVE CHAT';
+    } else {
+      chatWin.style.display = 'none';
+      chatBtn.innerHTML = '<i class="fa-solid fa-comments"></i> JOIN LIVE CHAT';
+    }
+  }
+
+  function toggleStreamDropdown() {
+    const menu = document.getElementById('streamDropdownMenu');
+    const btn = document.getElementById('streamDropdownBtn');
+    const btnText = document.getElementById('dropdownBtnText');
+    const isActive = menu.classList.contains('active');
+
+    menu.classList.toggle('active');
+
+    if (isActive) {
+      btn.querySelector('i').className = 'fa-solid fa-tv';
+      btnText.textContent = 'SELECT STREAM SERVER';
+    } else {
+      btn.querySelector('i').className = 'fa-solid fa-xmark';
+      btnText.textContent = 'CLOSE';
+    }
+  }
+
+  function closeStreamDropdown() {
+    const menu = document.getElementById('streamDropdownMenu');
+    const btn = document.getElementById('streamDropdownBtn');
+    const btnText = document.getElementById('dropdownBtnText');
+
+    menu.classList.remove('active');
+    btn.querySelector('i').className = 'fa-solid fa-tv';
+    btnText.textContent = 'SELECT STREAM SERVER';
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = document.getElementById('streamDropdownBtn');
+    const menu = document.getElementById('streamDropdownMenu');
+
+    if (!btn.contains(e.target) && !menu.contains(e.target)) {
+      closeStreamDropdown();
+    }
+  });
+</script>
+</body>
+</html>
